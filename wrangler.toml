@@ -1,7 +1,15 @@
 name = "event-core"
+# الباندل هو اللي بيتنشر (بيتبني محليًا من src/ بـesbuild). مفيش bundling هنا.
 main = "worker.js"
+no_bundle = true
 compatibility_date = "2026-12-01"
 
+# كل الإعداد تعريفي هنا: الربط والميجريشن والمتغيرات. النشر بـwrangler بس.
+[vars]
+HUB_ID = "main"
+ALLOWED_ORIGIN = "https://getevent.pages.dev"
+
+# Durable Object واحد لكل غرفة + كائن مركزي (registry) للغرف والأكواد وجلسة اللوحة.
 [[durable_objects.bindings]]
 name = "ROOMS"
 class_name = "Room"
@@ -10,6 +18,11 @@ class_name = "Room"
 name = "HUB"
 class_name = "Hub"
 
+# على الخطة المجانية لازم SQLite-backed Durable Objects.
+# tag ثابت — ميجريشن واحد بس في عمر السكربت. متزوّدش tag جديد غير لو بتضيف class جديد.
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Room", "Hub"]
+
+[observability]
+enabled = true
