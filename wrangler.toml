@@ -20,11 +20,14 @@ class_name = "Room"
 name = "HUB"
 class_name = "Hub"
 
-# على الخطة المجانية لازم SQLite-backed Durable Objects.
-# tag ثابت — ميجريشن واحد بس في عمر السكربت. متزوّدش tag جديد غير لو بتضيف class جديد.
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["Room", "Hub"]
+# الميجريشن بيتحط مرة واحدة بس في عمر السكربت (أول نشر لسكربت جديد).
+# السكربت الحالي اتعمل قبل كده والكلاسات موجودة، فلو اتبعت تاني Cloudflare بيرفض بـ10074
+# ("Cannot apply new-sqlite-class migration to class that is already depended on").
+# سيبه معطّل هنا؛ لو عملت سكربت جديد من الصفر، فعّله في أول نشر وبعدها علّقه تاني:
+#
+# [[migrations]]
+# tag = "v1"
+# new_sqlite_classes = ["Room", "Hub"]
 
 [observability]
 enabled = true

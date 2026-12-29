@@ -37,7 +37,19 @@ cp dist/worker-bundle.js worker.js      # worker.js في الريبو = اللي
 npx wrangler deploy
 ```
 
-`wrangler.toml` بيقول `main = "worker.js"` و`no_bundle = true` — يعني بينشر الباندل اللي في الريبو زي ما هو، والربط والميجريشن جايين من الملف مش من إيد.
+`wrangler.toml` بيقول `main = "worker.js"` و`no_bundle = true` — يعني بينشر الباندل اللي في الريبو زي ما هو، والربط والمتغيرات جايين من الملف مش من إيد.
+
+**ملاحظة الميجريشن:** بلوك `[[migrations]]` معطّل (معلّق) في `wrangler.toml`، لأن السكربت الحالي اتعمل قبل كده والكلاسات موجودة، فلو اتبعت تاني Cloudflare بيرفض بـ`10074 Cannot apply new-sqlite-class migration to class that is already depended on`. لو عملت سكربت جديد من الصفر: فعّل البلوك في أول نشر، وبعدها علّقه تاني.
+
+**اللوحة على Pages:**
+
+```bash
+npx wrangler pages deploy /tmp/site --project-name=getevent --branch=main
+```
+
+(/tmp/site = `public/index.html` بعد حقن `window.EVENT_API` + `pages/_worker.js` + `worker.js`.)
+
+**التوكن:** `tools vault write-file --name 'Cloudflare instinct-deploy (Workers+Pages)' --key password` بيكتب التوكن في ملف خاص في الساندبوكس؛ يتحط في `CLOUDFLARE_API_TOKEN` جوه نفس الأمر وبعدين الملف يتمسح.
 
 ### ٤) بعد النشر: تحقق
 
