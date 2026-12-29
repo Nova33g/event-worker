@@ -2,6 +2,8 @@ name = "event-core"
 # الباندل هو اللي بيتنشر (بيتبني محليًا من src/ بـesbuild). مفيش bundling هنا.
 main = "worker.js"
 no_bundle = true
+# الباندل مالوش imports — مفيش ملفات إضافية تتحط معاه
+find_additional_modules = false
 compatibility_date = "2026-12-01"
 
 # كل الإعداد تعريفي هنا: الربط والميجريشن والمتغيرات. النشر بـwrangler بس.
